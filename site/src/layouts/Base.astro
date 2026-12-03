@@ -1,0 +1,55 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/source-serif-4";
+import "../styles/global.css";
+import { pwaInfo } from "virtual:pwa-info";
+
+interface Props { title: string; description: string; page: "season" | "live" }
+const { title, description, page } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repo = "https://github.com/Lanthanum89/arsenal-2025-26-analysis";
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FBF9F4" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(`${base}figures/00_season_in_numbers.png`, Astro.site).href} />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={base}>Built from the <span>back</span></a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href={base} aria-current={page === "season" ? "page" : undefined}>2025/26 season</a></li>
+            <li><a href={`${base}live/`} aria-current={page === "live" ? "page" : undefined}>2026/27 live</a></li>
+            <li><a href={`${base}report.pdf`}>Report (PDF)</a></li>
+            <li><a href={repo}>Code</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><b>codermumUK</b> &nbsp;|&nbsp; Laura Norwood</div>
+        <div>Data: <a href="https://www.football-data.co.uk/">football-data.co.uk</a> and <a href="https://github.com/openfootball">openfootball</a> (public domain). Unofficial; not affiliated with Arsenal FC or the Premier League.</div>
+      </div>
+    </footer>
+    <script>
+      import { registerSW } from "virtual:pwa-register";
+      registerSW({ immediate: true });
+    </script>
+  </body>
+</html>

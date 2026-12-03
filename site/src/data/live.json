@@ -1,0 +1,1165 @@
+{
+ "season": "2026/27",
+ "as_of": "2026-11-29",
+ "played": 120,
+ "generated": "2026-12-03T12:43:27Z",
+ "n_sims": 20000,
+ "team": "Arsenal",
+ "headline": {
+  "pos": 1,
+  "pts": 29,
+  "games": 12,
+  "gap": 6,
+  "title": 0.806,
+  "projected": 82.0,
+  "lo": 74.0,
+  "hi": 90.0,
+  "pts_minus_xpts": 6.212,
+  "last_season_same_stage": 29
+ },
+ "table": [
+  {
+   "team": "Arsenal",
+   "pos": 1,
+   "p": 12,
+   "w": 9,
+   "d": 2,
+   "l": 1,
+   "gf": 19,
+   "ga": 9,
+   "gd": 10,
+   "pts": 29,
+   "xgf": 19.55,
+   "xga": 10.39,
+   "xpts": 22.788
+  },
+  {
+   "team": "Man City",
+   "pos": 2,
+   "p": 12,
+   "w": 7,
+   "d": 2,
+   "l": 3,
+   "gf": 24,
+   "ga": 16,
+   "gd": 8,
+   "pts": 23,
+   "xgf": 23.36,
+   "xga": 15.16,
+   "xpts": 21.823
+  },
+  {
+   "team": "Brighton",
+   "pos": 3,
+   "p": 12,
+   "w": 7,
+   "d": 1,
+   "l": 4,
+   "gf": 26,
+   "ga": 10,
+   "gd": 16,
+   "pts": 22,
+   "xgf": 23.28,
+   "xga": 16.43,
+   "xpts": 20.45
+  },
+  {
+   "team": "Liverpool",
+   "pos": 4,
+   "p": 12,
+   "w": 6,
+   "d": 4,
+   "l": 2,
+   "gf": 19,
+   "ga": 11,
+   "gd": 8,
+   "pts": 22,
+   "xgf": 21.76,
+   "xga": 14.51,
+   "xpts": 20.27
+  },
+  {
+   "team": "Bournemouth",
+   "pos": 5,
+   "p": 12,
+   "w": 6,
+   "d": 3,
+   "l": 3,
+   "gf": 20,
+   "ga": 15,
+   "gd": 5,
+   "pts": 21,
+   "xgf": 22.71,
+   "xga": 14.96,
+   "xpts": 20.599
+  },
+  {
+   "team": "Brentford",
+   "pos": 6,
+   "p": 12,
+   "w": 5,
+   "d": 5,
+   "l": 2,
+   "gf": 24,
+   "ga": 11,
+   "gd": 13,
+   "pts": 20,
+   "xgf": 19.72,
+   "xga": 17.39,
+   "xpts": 16.886
+  },
+  {
+   "team": "Leeds",
+   "pos": 7,
+   "p": 12,
+   "w": 5,
+   "d": 5,
+   "l": 2,
+   "gf": 17,
+   "ga": 9,
+   "gd": 8,
+   "pts": 20,
+   "xgf": 18.67,
+   "xga": 13.64,
+   "xpts": 19.276
+  },
+  {
+   "team": "Tottenham",
+   "pos": 8,
+   "p": 12,
+   "w": 5,
+   "d": 3,
+   "l": 4,
+   "gf": 14,
+   "ga": 11,
+   "gd": 3,
+   "pts": 18,
+   "xgf": 16.4,
+   "xga": 13.19,
+   "xpts": 18.681
+  },
+  {
+   "team": "Hull",
+   "pos": 9,
+   "p": 12,
+   "w": 4,
+   "d": 5,
+   "l": 3,
+   "gf": 16,
+   "ga": 13,
+   "gd": 3,
+   "pts": 17,
+   "xgf": 12.59,
+   "xga": 17.87,
+   "xpts": 12.652
+  },
+  {
+   "team": "Everton",
+   "pos": 10,
+   "p": 12,
+   "w": 4,
+   "d": 5,
+   "l": 3,
+   "gf": 13,
+   "ga": 15,
+   "gd": -2,
+   "pts": 17,
+   "xgf": 14.58,
+   "xga": 18.73,
+   "xpts": 14.159
+  },
+  {
+   "team": "Chelsea",
+   "pos": 11,
+   "p": 12,
+   "w": 5,
+   "d": 1,
+   "l": 6,
+   "gf": 22,
+   "ga": 23,
+   "gd": -1,
+   "pts": 16,
+   "xgf": 15.3,
+   "xga": 19.13,
+   "xpts": 14.283
+  },
+  {
+   "team": "Newcastle",
+   "pos": 12,
+   "p": 12,
+   "w": 4,
+   "d": 4,
+   "l": 4,
+   "gf": 16,
+   "ga": 18,
+   "gd": -2,
+   "pts": 16,
+   "xgf": 14.42,
+   "xga": 19.55,
+   "xpts": 13.281
+  },
+  {
+   "team": "Aston Villa",
+   "pos": 13,
+   "p": 12,
+   "w": 3,
+   "d": 6,
+   "l": 3,
+   "gf": 16,
+   "ga": 19,
+   "gd": -3,
+   "pts": 15,
+   "xgf": 16.92,
+   "xga": 19.71,
+   "xpts": 15.832
+  },
+  {
+   "team": "Nott'm Forest",
+   "pos": 14,
+   "p": 12,
+   "w": 3,
+   "d": 3,
+   "l": 6,
+   "gf": 12,
+   "ga": 17,
+   "gd": -5,
+   "pts": 12,
+   "xgf": 19.08,
+   "xga": 15.09,
+   "xpts": 18.971
+  },
+  {
+   "team": "Ipswich",
+   "pos": 15,
+   "p": 12,
+   "w": 3,
+   "d": 3,
+   "l": 6,
+   "gf": 17,
+   "ga": 24,
+   "gd": -7,
+   "pts": 12,
+   "xgf": 14.58,
+   "xga": 24.27,
+   "xpts": 12.093
+  },
+  {
+   "team": "Coventry",
+   "pos": 16,
+   "p": 12,
+   "w": 4,
+   "d": 0,
+   "l": 8,
+   "gf": 13,
+   "ga": 24,
+   "gd": -11,
+   "pts": 12,
+   "xgf": 12.16,
+   "xga": 19.69,
+   "xpts": 11.979
+  },
+  {
+   "team": "Fulham",
+   "pos": 17,
+   "p": 12,
+   "w": 2,
+   "d": 5,
+   "l": 5,
+   "gf": 12,
+   "ga": 15,
+   "gd": -3,
+   "pts": 11,
+   "xgf": 16.76,
+   "xga": 17.08,
+   "xpts": 16.129
+  },
+  {
+   "team": "Sunderland",
+   "pos": 18,
+   "p": 12,
+   "w": 2,
+   "d": 3,
+   "l": 7,
+   "gf": 8,
+   "ga": 19,
+   "gd": -11,
+   "pts": 9,
+   "xgf": 16.54,
+   "xga": 18.83,
+   "xpts": 15.814
+  },
+  {
+   "team": "Man United",
+   "pos": 19,
+   "p": 12,
+   "w": 1,
+   "d": 5,
+   "l": 6,
+   "gf": 14,
+   "ga": 27,
+   "gd": -13,
+   "pts": 8,
+   "xgf": 20.4,
+   "xga": 24.59,
+   "xpts": 14.448
+  },
+  {
+   "team": "Crystal Palace",
+   "pos": 20,
+   "p": 12,
+   "w": 2,
+   "d": 1,
+   "l": 9,
+   "gf": 14,
+   "ga": 30,
+   "gd": -16,
+   "pts": 7,
+   "xgf": 16.64,
+   "xga": 25.21,
+   "xpts": 12.343
+  }
+ ],
+ "forecast": [
+  {
+   "team": "Arsenal",
+   "now": 29,
+   "projected": 82.0,
+   "lo": 74.0,
+   "hi": 90.0,
+   "title": 0.806,
+   "top4": 0.994,
+   "relegation": 0.0
+  },
+  {
+   "team": "Man City",
+   "now": 23,
+   "projected": 72.0,
+   "lo": 64.0,
+   "hi": 80.0,
+   "title": 0.112,
+   "top4": 0.861,
+   "relegation": 0.0
+  },
+  {
+   "team": "Liverpool",
+   "now": 22,
+   "projected": 68.0,
+   "lo": 59.0,
+   "hi": 76.0,
+   "title": 0.034,
+   "top4": 0.665,
+   "relegation": 0.0
+  },
+  {
+   "team": "Brighton",
+   "now": 22,
+   "projected": 67.0,
+   "lo": 58.0,
+   "hi": 75.0,
+   "title": 0.024,
+   "top4": 0.607,
+   "relegation": 0.0
+  },
+  {
+   "team": "Bournemouth",
+   "now": 21,
+   "projected": 66.0,
+   "lo": 58.0,
+   "hi": 74.0,
+   "title": 0.022,
+   "top4": 0.559,
+   "relegation": 0.0
+  },
+  {
+   "team": "Brentford",
+   "now": 20,
+   "projected": 56.0,
+   "lo": 48.0,
+   "hi": 65.0,
+   "title": 0.001,
+   "top4": 0.084,
+   "relegation": 0.001
+  },
+  {
+   "team": "Leeds",
+   "now": 20,
+   "projected": 56.0,
+   "lo": 48.0,
+   "hi": 65.0,
+   "title": 0.001,
+   "top4": 0.085,
+   "relegation": 0.002
+  },
+  {
+   "team": "Tottenham",
+   "now": 18,
+   "projected": 55.0,
+   "lo": 47.0,
+   "hi": 63.0,
+   "title": 0.0,
+   "top4": 0.066,
+   "relegation": 0.003
+  },
+  {
+   "team": "Everton",
+   "now": 17,
+   "projected": 52.0,
+   "lo": 44.0,
+   "hi": 60.0,
+   "title": 0.0,
+   "top4": 0.025,
+   "relegation": 0.009
+  },
+  {
+   "team": "Aston Villa",
+   "now": 15,
+   "projected": 52.0,
+   "lo": 44.0,
+   "hi": 60.0,
+   "title": 0.0,
+   "top4": 0.024,
+   "relegation": 0.01
+  },
+  {
+   "team": "Chelsea",
+   "now": 16,
+   "projected": 50.0,
+   "lo": 42.0,
+   "hi": 59.0,
+   "title": 0.0,
+   "top4": 0.015,
+   "relegation": 0.018
+  },
+  {
+   "team": "Newcastle",
+   "now": 16,
+   "projected": 48.0,
+   "lo": 40.0,
+   "hi": 57.0,
+   "title": 0.0,
+   "top4": 0.007,
+   "relegation": 0.031
+  },
+  {
+   "team": "Nott'm Forest",
+   "now": 12,
+   "projected": 48.0,
+   "lo": 40.0,
+   "hi": 56.0,
+   "title": 0.0,
+   "top4": 0.005,
+   "relegation": 0.044
+  },
+  {
+   "team": "Fulham",
+   "now": 11,
+   "projected": 45.0,
+   "lo": 37.0,
+   "hi": 53.0,
+   "title": 0.0,
+   "top4": 0.001,
+   "relegation": 0.099
+  },
+  {
+   "team": "Man United",
+   "now": 8,
+   "projected": 45.0,
+   "lo": 37.0,
+   "hi": 53.0,
+   "title": 0.0,
+   "top4": 0.001,
+   "relegation": 0.093
+  },
+  {
+   "team": "Hull",
+   "now": 17,
+   "projected": 41.0,
+   "lo": 34.0,
+   "hi": 49.0,
+   "title": 0.0,
+   "top4": 0.0,
+   "relegation": 0.23
+  },
+  {
+   "team": "Coventry",
+   "now": 12,
+   "projected": 36.0,
+   "lo": 29.0,
+   "hi": 44.0,
+   "title": 0.0,
+   "top4": 0.0,
+   "relegation": 0.517
+  },
+  {
+   "team": "Sunderland",
+   "now": 9,
+   "projected": 36.0,
+   "lo": 28.0,
+   "hi": 44.0,
+   "title": 0.0,
+   "top4": 0.0,
+   "relegation": 0.548
+  },
+  {
+   "team": "Ipswich",
+   "now": 12,
+   "projected": 35.0,
+   "lo": 28.0,
+   "hi": 43.0,
+   "title": 0.0,
+   "top4": 0.0,
+   "relegation": 0.621
+  },
+  {
+   "team": "Crystal Palace",
+   "now": 7,
+   "projected": 32.0,
+   "lo": 25.0,
+   "hi": 40.0,
+   "title": 0.0,
+   "top4": 0.0,
+   "relegation": 0.775
+  }
+ ],
+ "next": [
+  {
+   "date": "2026-12-02",
+   "opponent": "Brentford",
+   "venue": "A",
+   "win": 0.5,
+   "draw": 0.279,
+   "loss": 0.222
+  },
+  {
+   "date": "2026-12-05",
+   "opponent": "Tottenham",
+   "venue": "A",
+   "win": 0.495,
+   "draw": 0.245,
+   "loss": 0.26
+  },
+  {
+   "date": "2026-12-12",
+   "opponent": "Bournemouth",
+   "venue": "H",
+   "win": 0.557,
+   "draw": 0.247,
+   "loss": 0.196
+  },
+  {
+   "date": "2026-12-19",
+   "opponent": "Man United",
+   "venue": "H",
+   "win": 0.659,
+   "draw": 0.214,
+   "loss": 0.127
+  },
+  {
+   "date": "2026-12-27",
+   "opponent": "Crystal Palace",
+   "venue": "A",
+   "win": 0.641,
+   "draw": 0.228,
+   "loss": 0.132
+  }
+ ],
+ "form": [
+  {
+   "team": "Arsenal",
+   "results": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "D",
+    "D"
+   ],
+   "pts": 14
+  },
+  {
+   "team": "Man City",
+   "results": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "D",
+    "D"
+   ],
+   "pts": 5
+  },
+  {
+   "team": "Brighton",
+   "results": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "pts": 9
+  },
+  {
+   "team": "Liverpool",
+   "results": [
+    "W",
+    "W",
+    "L",
+    "W",
+    "W",
+    "D"
+   ],
+   "pts": 13
+  },
+  {
+   "team": "Bournemouth",
+   "results": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "pts": 18
+  },
+  {
+   "team": "Brentford",
+   "results": [
+    "L",
+    "D",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "pts": 10
+  },
+  {
+   "team": "Leeds",
+   "results": [
+    "D",
+    "D",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "pts": 11
+  },
+  {
+   "team": "Tottenham",
+   "results": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "pts": 15
+  },
+  {
+   "team": "Hull",
+   "results": [
+    "L",
+    "D",
+    "D",
+    "L",
+    "W",
+    "W"
+   ],
+   "pts": 8
+  },
+  {
+   "team": "Everton",
+   "results": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "L",
+    "D"
+   ],
+   "pts": 7
+  },
+  {
+   "team": "Chelsea",
+   "results": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "L",
+    "L"
+   ],
+   "pts": 6
+  },
+  {
+   "team": "Newcastle",
+   "results": [
+    "L",
+    "W",
+    "L",
+    "D",
+    "D",
+    "W"
+   ],
+   "pts": 8
+  },
+  {
+   "team": "Aston Villa",
+   "results": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "D",
+    "D"
+   ],
+   "pts": 10
+  },
+  {
+   "team": "Nott'm Forest",
+   "results": [
+    "L",
+    "D",
+    "L",
+    "W",
+    "L",
+    "W"
+   ],
+   "pts": 7
+  },
+  {
+   "team": "Ipswich",
+   "results": [
+    "L",
+    "D",
+    "D",
+    "L",
+    "L",
+    "D"
+   ],
+   "pts": 3
+  },
+  {
+   "team": "Coventry",
+   "results": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "pts": 6
+  },
+  {
+   "team": "Fulham",
+   "results": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "D",
+    "L"
+   ],
+   "pts": 9
+  },
+  {
+   "team": "Sunderland",
+   "results": [
+    "L",
+    "D",
+    "L",
+    "W",
+    "D",
+    "L"
+   ],
+   "pts": 5
+  },
+  {
+   "team": "Man United",
+   "results": [
+    "D",
+    "L",
+    "L",
+    "D",
+    "L",
+    "L"
+   ],
+   "pts": 2
+  },
+  {
+   "team": "Crystal Palace",
+   "results": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "pts": 0
+  }
+ ],
+ "pace": {
+  "this": [
+   3,
+   6,
+   9,
+   12,
+   12,
+   15,
+   18,
+   21,
+   24,
+   27,
+   28,
+   29
+  ],
+  "last": [
+   3,
+   6,
+   6,
+   9,
+   10,
+   13,
+   16,
+   19,
+   22,
+   25,
+   26,
+   29,
+   30,
+   33,
+   33,
+   36,
+   39,
+   42,
+   45,
+   48,
+   49,
+   50,
+   50,
+   53,
+   56,
+   57,
+   58,
+   61,
+   64,
+   67,
+   70,
+   70,
+   70,
+   73,
+   76,
+   79,
+   82,
+   85
+  ]
+ },
+ "title_odds": {
+  "dates": [
+   "2026-08-24",
+   "2026-08-31",
+   "2026-09-07",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28",
+   "2026-10-05",
+   "2026-10-12",
+   "2026-10-19",
+   "2026-10-26",
+   "2026-11-02",
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-23",
+   "2026-11-30"
+  ],
+  "series": {
+   "Arsenal": [
+    0.587,
+    0.584,
+    0.6,
+    0.598,
+    0.437,
+    0.455,
+    0.436,
+    0.398,
+    0.403,
+    0.514,
+    0.723,
+    0.836,
+    0.836,
+    0.84,
+    0.807
+   ],
+   "Man City": [
+    0.316,
+    0.363,
+    0.372,
+    0.389,
+    0.518,
+    0.5,
+    0.523,
+    0.565,
+    0.542,
+    0.444,
+    0.236,
+    0.107,
+    0.1,
+    0.082,
+    0.108
+   ],
+   "Liverpool": [
+    0.018,
+    0.006,
+    0.009,
+    0.003,
+    0.011,
+    0.015,
+    0.012,
+    0.004,
+    0.004,
+    0.015,
+    0.006,
+    0.009,
+    0.009,
+    0.033,
+    0.034
+   ],
+   "Brighton": [
+    0.028,
+    0.006,
+    0.003,
+    0.004,
+    0.022,
+    0.02,
+    0.022,
+    0.029,
+    0.05,
+    0.024,
+    0.033,
+    0.046,
+    0.052,
+    0.035,
+    0.027
+   ]
+  }
+ },
+ "elo_change": [
+  {
+   "team": "Bournemouth",
+   "change": 57.367
+  },
+  {
+   "team": "Tottenham",
+   "change": 51.556
+  },
+  {
+   "team": "Brentford",
+   "change": 32.359
+  },
+  {
+   "team": "Leeds",
+   "change": 29.584
+  },
+  {
+   "team": "Hull",
+   "change": 28.868
+  },
+  {
+   "team": "Liverpool",
+   "change": 25.124
+  },
+  {
+   "team": "Newcastle",
+   "change": 24.728
+  },
+  {
+   "team": "Nott'm Forest",
+   "change": 10.469
+  },
+  {
+   "team": "Arsenal",
+   "change": 9.417
+  },
+  {
+   "team": "Fulham",
+   "change": 7.906
+  },
+  {
+   "team": "Aston Villa",
+   "change": 3.186
+  },
+  {
+   "team": "Everton",
+   "change": 2.061
+  },
+  {
+   "team": "Coventry",
+   "change": -2.392
+  },
+  {
+   "team": "Ipswich",
+   "change": -11.605
+  },
+  {
+   "team": "Sunderland",
+   "change": -13.637
+  },
+  {
+   "team": "Brighton",
+   "change": -22.108
+  },
+  {
+   "team": "Chelsea",
+   "change": -51.961
+  },
+  {
+   "team": "Man City",
+   "change": -52.121
+  },
+  {
+   "team": "Crystal Palace",
+   "change": -60.615
+  },
+  {
+   "team": "Man United",
+   "change": -68.186
+  }
+ ],
+ "xg": [
+  {
+   "opponent": "Coventry",
+   "short": "COV",
+   "result": "W",
+   "xgf": 1.88,
+   "xga": 0.2
+  },
+  {
+   "opponent": "Aston Villa",
+   "short": "AVL",
+   "result": "W",
+   "xgf": 1.05,
+   "xga": 0.32
+  },
+  {
+   "opponent": "Chelsea",
+   "short": "CHE",
+   "result": "W",
+   "xgf": 2.05,
+   "xga": 0.39
+  },
+  {
+   "opponent": "Sunderland",
+   "short": "SUN",
+   "result": "W",
+   "xgf": 1.88,
+   "xga": 1.8
+  },
+  {
+   "opponent": "Brighton",
+   "short": "BHA",
+   "result": "L",
+   "xgf": 1.63,
+   "xga": 1.31
+  },
+  {
+   "opponent": "Leeds",
+   "short": "LEE",
+   "result": "W",
+   "xgf": 2.33,
+   "xga": 0.62
+  },
+  {
+   "opponent": "Nott'm Forest",
+   "short": "NFO",
+   "result": "W",
+   "xgf": 1.14,
+   "xga": 0.9
+  },
+  {
+   "opponent": "Everton",
+   "short": "EVE",
+   "result": "W",
+   "xgf": 1.96,
+   "xga": 0.63
+  },
+  {
+   "opponent": "Liverpool",
+   "short": "LIV",
+   "result": "W",
+   "xgf": 0.96,
+   "xga": 1.05
+  },
+  {
+   "opponent": "Hull",
+   "short": "HUL",
+   "result": "W",
+   "xgf": 1.26,
+   "xga": 0.36
+  },
+  {
+   "opponent": "Newcastle",
+   "short": "NEW",
+   "result": "D",
+   "xgf": 1.49,
+   "xga": 1.71
+  },
+  {
+   "opponent": "Man City",
+   "short": "MCI",
+   "result": "D",
+   "xgf": 1.92,
+   "xga": 1.1
+  }
+ ],
+ "then_now": [
+  {
+   "measure": "Points",
+   "last": 2.417,
+   "now": 2.417,
+   "lower_better": false
+  },
+  {
+   "measure": "Goals for",
+   "last": 2.0,
+   "now": 1.583,
+   "lower_better": false
+  },
+  {
+   "measure": "Goals against",
+   "last": 0.5,
+   "now": 0.75,
+   "lower_better": true
+  },
+  {
+   "measure": "Shots for",
+   "last": 14.917,
+   "now": 13.667,
+   "lower_better": false
+  },
+  {
+   "measure": "Shots against",
+   "last": 7.0,
+   "now": 11.417,
+   "lower_better": true
+  },
+  {
+   "measure": "On target against",
+   "last": 1.917,
+   "now": 2.833,
+   "lower_better": true
+  },
+  {
+   "measure": "Share of shots on target",
+   "last": 0.723,
+   "now": 0.626,
+   "lower_better": false
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+---
+// A chart from the notebooks (copied to public/figures by scripts/copy-assets.mjs).
+// Reads the PNG header for width and height so the page does not jump while images load.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props { src: string; alt: string; n?: number; caption: string; wide?: boolean }
+const { src, alt, n, caption, wide = true } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const file = join(process.cwd(), "public", "figures", src);
+const head = readFileSync(file).subarray(16, 24);
+const width = head.readUInt32BE(0);
+const height = head.readUInt32BE(4);
+const url = `${base}figures/${src}`;
+---
+<figure class={wide && width / height > 1.6 ? "scroll-x" : undefined}>
+  <a href={url} aria-label={`Open full-size chart: ${alt}`}>
+    <img src={url} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{n && <b>Figure {n}. </b>}{caption} <span class="zoom-hint">Tap to enlarge.</span></figcaption>
+</figure>

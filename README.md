@@ -6,6 +6,7 @@ How Arsenal won the 2025/26 Premier League, how much of it was luck, what change
 
 | Read | What |
 |---|---|
+| [Website](https://lanthanum89.github.io/arsenal-2025-26-analysis/) | The season story and the live 2026/27 tracker, installable as an app (PWA) |
 | [Season report (PDF, 18 pages)](report/Arsenal_2025-26_season_report.pdf) | The write-up: findings, charts, methods and limitations |
 | [Season notebook](notebooks/arsenal_2025_26.ipynb) | The full analysis of 2025/26, committed with its outputs |
 | [Live 2026/27 tracker](notebooks/live_2026_27.ipynb) | Pace against last season, momentum, xG and a rest-of-season forecast, refreshed twice a week |
@@ -92,6 +93,7 @@ Column definitions for the football-data.co.uk files are in its [notes](https://
 | `tests/` | Unit tests |
 | `figures/`, `figures/live/` | Every chart as a PNG, regenerated on each run |
 | `report/` | The season report (`report.html` and the PDF, rebuilt with `report/build_pdf.ps1`) |
+| `site/` | The website: Astro, installable as a PWA. The live page reads `site/src/data/live.json`, written by the live notebook |
 | `social/` | The Instagram carousel and the script that draws it |
 
 ## Run it
@@ -104,6 +106,8 @@ python -m venv .venv
 .venv\Scripts\python -m jupyter nbconvert --to notebook --execute --inplace notebooks/live_2026_27.ipynb
 powershell -File report\build_pdf.ps1
 ```
+
+The website builds from `site/` (`npm ci`, then `npm run dev` or `npm run build`); it copies `figures/` and the PDF in before each build. `.github/workflows/deploy-site.yml` deploys it to GitHub Pages on every push to main and after each live refresh, once the repo's Pages source is set to "GitHub Actions".
 
 The live notebook downloads fresh data each run; set `LIVE_REFRESH=0` to work from the saved snapshots. The charts use Franklin Gothic, which ships with Windows and Office; elsewhere they fall back to DejaVu Sans.
 

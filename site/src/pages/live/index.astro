@@ -1,0 +1,219 @@
+---
+import Base from "../../layouts/Base.astro";
+import Figure from "../../components/Figure.astro";
+import LineChart from "../../components/LineChart.astro";
+import live from "../../data/live.json";
+
+// Everything on this page comes from live.json, written by notebooks/live_2026_27.ipynb.
+// The text is built from the numbers so it never goes stale when the data refreshes.
+const h = live.headline;
+const team = live.team;
+const pct = (v: number) => (v < 0.005 && v > 0 ? "<1%" : `${Math.round(v * 100)}%`);
+const ordinal = (n: number) => `${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`;
+const date = (s: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
+  new Date(`${s}T12:00:00Z`).toLocaleDateString("en-GB", opts);
+const paceDiff = h.pts - h.last_season_same_stage;
+const paceText = paceDiff === 0 ? "level with" : paceDiff > 0 ? `${paceDiff} ahead of` : `${-paceDiff} behind`;
+const gapText = h.pos === 1 ? `${h.gap} clear at the top` : `${-h.gap} behind the leaders`;
+const headline = h.pos === 1 ? `Top after ${h.games} games` : `${ordinal(h.pos)} after ${h.games} games`;
+
+const greys = ["#5C6370", "#8C9199", "#B3B8BF", "#C9CCD1"];
+let gi = 0;
+const oddsSeries = Object.entries(live.title_odds.series).map(([name, values]) => ({
+  name, values: values as number[], color: name === team ? "var(--red)" : greys[gi++ % greys.length], width: name === team ? 3.5 : 2, bold: name === team,
+}));
+const oddsMax = Math.min(1, Math.max(0.6, ...oddsSeries.flatMap((s) => s.values)) * 1.08);
+const oddsDates = live.title_odds.dates.map((d) => date(d, { day: "numeric", month: "short" }));
+
+const paceThis = [...live.pace.this, ...Array(38 - live.pace.this.length).fill(null)];
+const paceMax = Math.ceil(Math.max(...live.pace.last, 90) / 10) * 10;
+const thisLast = live.then_now.filter((r) => r.measure !== "Points");
+const fmtMeasure = (m: string, v: number) => (m.includes("Share") ? `${Math.round(v * 100)}%` : v.toFixed(2));
+const elo = live.elo_change;
+const eloMax = Math.max(...elo.map((e) => Math.abs(e.change)));
+const xgMax = Math.max(...live.xg.flatMap((g) => [g.xgf, g.xga]));
+---
+<Base title={`Arsenal ${live.season} live: ${headline.toLowerCase()}`}
+      description={`Live tracker for Arsenal's ${live.season} Premier League season: pace against the title season, momentum, xG and a forecast from ${live.n_sims.toLocaleString("en-GB")} simulated seasons.`}
+      page="live">
+
+  <div class="wrap hero">
+    <p class="kicker">{live.season} | live tracker</p>
+    <h1>{headline}</h1>
+    <p class="standfirst">{h.pts} points, {gapText}, and {paceText} last season's title-winning pace. The model gives {team} a {pct(h.title)} chance of the title in {live.n_sims.toLocaleString("en-GB")} simulated seasons.</p>
+    <p class="updated">Results to {date(live.as_of)} ({live.played} of 380 matches). Updated every Tuesday and Friday.</p>
+    <div class="stats">
+      <div class="stat"><b>{pct(h.title)}</b><span>chance of the title</span></div>
+      <div class="stat"><b>{ordinal(h.pos)}</b><span>in the table on {h.pts} points</span></div>
+      <div class="stat"><b>{Math.round(h.projected)}</b><span>projected final points (middle 80%: {Math.round(h.lo)} to {Math.round(h.hi)})</span></div>
+      <div class="stat"><b>{h.pts_minus_xpts > 0 ? "+" : ""}{h.pts_minus_xpts.toFixed(1)}</b><span>points against what their xG would usually earn</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" aria-labelledby="odds">
+      <p class="kicker">Forecast</p>
+      <h2 id="odds">Title chances, week by week</h2>
+      <p class="prose">The forecast rerun as it would have looked each Monday, using only the results known at the time.</p>
+      <LineChart label="Title chance by week for the leading clubs" series={oddsSeries} xLabels={oddsDates} yMax={oddsMax}
+                 yTicks={[0, 0.2, 0.4, 0.6, 0.8, 1].filter((t) => t <= oddsMax)} format="pct" xTickEvery={3} />
+    </section>
+
+    <section class="block" aria-labelledby="pace">
+      <p class="kicker">Pace</p>
+      <h2 id="pace">This season against the title season</h2>
+      <p class="prose">Cumulative points by games played. {team} have {h.pts} after {h.games}; at the same stage of 2025/26 they had {h.last_season_same_stage}, and finished on {live.pace.last.at(-1)}.</p>
+      <LineChart label={`${team} cumulative points, ${live.season} against 2025/26`} xLabels={Array.from({ length: 38 }, (_, i) => `${i + 1}`)}
+                 yMax={paceMax} yTicks={Array.from({ length: paceMax / 20 + 1 }, (_, i) => i * 20)} xTickEvery={5}
+                 series={[{ name: "2025/26", values: live.pace.last, color: "#3B5684" }, { name: live.season, values: paceThis, color: "var(--red)", width: 3.5, bold: true }]} />
+    </section>
+
+    <section class="block" aria-labelledby="forecast">
+      <p class="kicker">Forecast</p>
+      <h2 id="forecast">How the table could finish</h2>
+      <p class="prose note">Each remaining fixture gets win, draw and loss probabilities from the match model, using each club's latest Elo and form, and the season is played out {live.n_sims.toLocaleString("en-GB")} times. The bar shows the middle 80% of final points, the dot the median.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Club</th><th scope="col">Now</th><th scope="col" class="l" style="min-width:220px">Final points</th><th scope="col">Title</th><th scope="col">Top four</th><th scope="col">Relegated</th></tr></thead>
+          <tbody>
+            {live.forecast.map((r) => (
+              <tr class={r.team === team ? "us" : undefined}>
+                <td class="team">{r.team}</td>
+                <td>{r.now}</td>
+                <td class="l">
+                  <span style="position:relative;display:block;height:14px;min-width:200px" title={`${Math.round(r.lo)} to ${Math.round(r.hi)}, median ${Math.round(r.projected)}`}>
+                    <span style={`position:absolute;top:5px;height:4px;left:${r.lo / 1.05}%;width:${(r.hi - r.lo) / 1.05}%;background:${r.team === team ? "var(--red)" : "var(--context)"};opacity:${r.team === team ? 0.5 : 1}`}></span>
+                    <span style={`position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;left:${r.projected / 1.05}%;background:${r.team === team ? "var(--red)" : "var(--ink)"}`}></span>
+                  </span>
+                  <span class="note">{Math.round(r.projected)} ({Math.round(r.lo)} to {Math.round(r.hi)})</span>
+                </td>
+                <td>{pct(r.title)}</td><td>{pct(r.top4)}</td><td>{pct(r.relegation)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="next">
+      <p class="kicker">Forecast</p>
+      <h2 id="next">The next five</h2>
+      <ul style="list-style:none;padding:0;margin:1rem 0">
+        {live.next.map((f) => (
+          <li style="display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)">
+            <span style="font-family:var(--sans)"><b>{f.opponent}</b> ({f.venue === "H" ? "home" : "away"})<br /><span class="note">{date(f.date, { weekday: "short", day: "numeric", month: "short" })}</span></span>
+            <span style="display:flex;height:30px;font:700 0.85rem/30px var(--sans)" aria-label={`Win ${pct(f.win)}, draw ${pct(f.draw)}, loss ${pct(f.loss)}`}>
+              <span style={`width:${f.win * 100}%;background:var(--red);color:#fff;text-align:center`}>{f.win >= 0.1 ? `W ${pct(f.win)}` : ""}</span>
+              <span style={`width:${f.draw * 100}%;background:var(--draw);color:var(--ink);text-align:center`}>{f.draw >= 0.1 ? `D ${pct(f.draw)}` : ""}</span>
+              <span style={`width:${f.loss * 100}%;background:var(--navy);color:#fff;text-align:center`}>{f.loss >= 0.1 ? `L ${pct(f.loss)}` : ""}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="underneath">
+      <p class="kicker">Then and now</p>
+      <h2 id="underneath">Underneath the points</h2>
+      <p class="prose">Per game, after {h.games} games of each season. Shots on target share is the measure that best predicts future points.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Measure</th><th scope="col">2025/26</th><th scope="col">{live.season}</th><th scope="col" class="l">Change</th></tr></thead>
+          <tbody>
+            {thisLast.map((r) => {
+              const better = r.now === r.last ? null : (r.now < r.last) === r.lower_better;
+              return (
+                <tr>
+                  <td>{r.measure}{r.lower_better ? " (lower is better)" : ""}</td>
+                  <td>{fmtMeasure(r.measure, r.last)}</td>
+                  <td><b>{fmtMeasure(r.measure, r.now)}</b></td>
+                  <td class="l">{better === null ? "Same" : better ? "Better" : <span class="red">Worse</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="momentum">
+      <p class="kicker">Momentum</p>
+      <h2 id="momentum">Who is moving</h2>
+      <div class="two-col">
+        <div>
+          <h3>Elo change, last five matches</h3>
+          <ul style="list-style:none;padding:0;margin:0.5rem 0;font:400 0.9rem/1 var(--sans)">
+            {elo.map((e) => (
+              <li style="display:grid;grid-template-columns:minmax(0,112px) 1fr 1fr 40px;align-items:center;gap:6px;height:26px">
+                <span style={e.team === team ? "font-weight:700" : undefined}>{e.team}</span>
+                <span style="display:flex;justify-content:flex-end">{e.change < 0 && <span style={`height:12px;width:${(-e.change / eloMax) * 100}%;background:${e.team === team ? "var(--red)" : "var(--context)"}`}></span>}</span>
+                <span>{e.change >= 0 && <span style={`display:block;height:12px;width:${(e.change / eloMax) * 100}%;background:${e.team === team ? "var(--red)" : "#7D838C"}`}></span>}</span>
+                <span style="text-align:right">{e.change > 0 ? "+" : ""}{Math.round(e.change)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Form guide, last six</h3>
+          <div class="table-wrap" style="border-top:0;margin-top:0.5rem">
+            <table>
+              <tbody>
+                {live.form.map((f, i) => (
+                  <tr class={f.team === team ? "us" : undefined}>
+                    <td>{i + 1}</td><td class="team l">{f.team}</td>
+                    <td class="l" aria-label={f.results.join(", ")}>{f.results.map((r) => <span class={`res ${r}`}>{r}</span>)}</td>
+                    <td>{f.pts}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3>{team} expected goals, match by match</h3>
+      <div style="display:flex;gap:4px;align-items:center;height:220px;margin:0.8rem 0 0.2rem" role="img" aria-label={`${team} xG for and against in every match`}>
+        {live.xg.map((g) => (
+          <div style="flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%" title={`${g.opponent} (${g.result}): xG ${g.xgf.toFixed(2)} to ${g.xga.toFixed(2)}`}>
+            <div style="flex:1;display:flex;align-items:flex-end"><div style={`width:100%;height:${(g.xgf / xgMax) * 100}%;background:var(--red)`}></div></div>
+            <div style="height:2px;background:var(--ink)"></div>
+            <div style="flex:1"><div style={`width:100%;height:${(g.xga / xgMax) * 100}%;background:var(--navy)`}></div></div>
+          </div>
+        ))}
+      </div>
+      <div style="display:flex;gap:4px;font:600 0.7rem/1.2 var(--sans);color:var(--muted)">
+        {live.xg.map((g) => <span style="flex:1;text-align:center">{g.short}<br />{g.result}</span>)}
+      </div>
+      <p class="note">Red: xG for. Navy: xG against. xG as published by football-data.co.uk.</p>
+    </section>
+
+    <section class="block" aria-labelledby="table">
+      <p class="kicker">The table</p>
+      <h2 id="table">Premier League {live.season}, with expected goals</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th class="l">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>xGF</th><th>xGA</th><th>xPts</th></tr></thead>
+          <tbody>
+            {live.table.map((r) => (
+              <tr class={r.team === team ? "us" : undefined}>
+                <td>{r.pos}</td><td class="team l">{r.team}</td><td>{r.p}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
+                <td>{r.gf}</td><td>{r.ga}</td><td>{r.gd > 0 ? "+" : ""}{r.gd}</td><td><b>{r.pts}</b></td>
+                <td>{r.xgf.toFixed(1)}</td><td>{r.xga.toFixed(1)}</td><td>{r.xpts.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Figure src="live/03_elo.png" alt={`Elo ratings through ${live.season} for the current top six.`} caption="Elo ratings through the season, current top six." />
+    </section>
+
+    <section class="block" aria-labelledby="how">
+      <p class="kicker">How it works</p>
+      <h2 id="how">Method and caveats</h2>
+      <div class="prose">
+        <p>Results, shots, xG and odds come from football-data.co.uk; the fixture list from openfootball. The two are cross-checked on every result before anything is calculated. The match model (Elo, a promoted-side flag and weighted shots-on-target share, chosen by forward selection and tested on 2025/26) is retrained on the last four complete seasons each run.</p>
+        <p>The forecast freezes each club's rating and form at today's values and knows nothing about injuries or transfers, which the bookmakers do. Ties on points are broken at random. Treat it as a snapshot that moves with every result.</p>
+        <p class="note">Data generated {date(live.generated.slice(0, 10))}. <a href="https://github.com/Lanthanum89/arsenal-2025-26-analysis/blob/main/notebooks/live_2026_27.ipynb">See the notebook</a>.</p>
+      </div>
+    </section>
+  </div>
+</Base>

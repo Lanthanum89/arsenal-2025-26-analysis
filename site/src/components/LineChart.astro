@@ -1,0 +1,49 @@
+---
+// A small responsive SVG line chart in the house style. Each point carries a <title>, so hovering
+// (or long-pressing) shows its value; the same numbers are always in a table elsewhere on the page.
+interface Series { name: string; values: (number | null)[]; color: string; width?: number; bold?: boolean }
+interface Props {
+  series: Series[]; xLabels: string[]; yMin?: number; yMax: number; yTicks: number[];
+  format?: "pct" | "int"; label: string; height?: number; xTickEvery?: number;
+}
+const { series, xLabels, yMin = 0, yMax, yTicks, format = "int", label, height = 320, xTickEvery = 1 } = Astro.props;
+const W = 760, H = height, L = 44, R = 150, T = 14, B = 34;
+const n = xLabels.length;
+const x = (i: number) => L + (n === 1 ? 0 : (i / (n - 1)) * (W - L - R));
+const y = (v: number) => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
+const fmt = (v: number) => (format === "pct" ? `${Math.round(v * 100)}%` : `${Math.round(v)}`);
+const path = (vals: (number | null)[]) =>
+  vals.map((v, i) => (v == null ? "" : `${i === 0 || vals[i - 1] == null ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join(" ");
+// End labels, nudged apart so they never overlap
+const ends = series
+  .map((s) => { const last = s.values.map((v, i) => [v, i] as const).filter(([v]) => v != null).at(-1)!; return { s, v: last[0] as number, i: last[1] }; })
+  .sort((a, b) => b.v - a.v);
+let prev = -Infinity;
+const labelled = ends.map((e) => { const yy = Math.max(y(e.v), prev + 16); prev = yy; return { ...e, yy }; });
+---
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style="width:100%;height:auto;display:block;overflow:visible">
+  {yTicks.map((t) => (
+    <g>
+      <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--hair)" stroke-width="1" />
+      <text x={L - 8} y={y(t) + 4} text-anchor="end" font-size="12" fill="var(--muted)" font-family="var(--sans)">{fmt(t)}</text>
+    </g>
+  ))}
+  {xLabels.map((lab, i) => (i % xTickEvery === 0 || i === n - 1) && (
+    <text x={x(i)} y={H - 10} text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--sans)">{lab}</text>
+  ))}
+  {series.map((s) => (
+    <g>
+      <path d={path(s.values)} fill="none" stroke={s.color} stroke-width={s.width ?? 2} stroke-linejoin="round" stroke-linecap="round" />
+      {s.values.map((v, i) => v != null && (
+        <circle cx={x(i)} cy={y(v)} r={s.bold ? 4 : 3} fill={s.color} stroke="var(--paper)" stroke-width="1.5">
+          <title>{`${s.name}, ${xLabels[i]}: ${fmt(v)}`}</title>
+        </circle>
+      ))}
+    </g>
+  ))}
+  {labelled.map(({ s, v, i, yy }) => (
+    <text x={x(i) + 10} y={yy + 4} font-size="13" font-family="var(--sans)" fill="var(--ink)" font-weight={s.bold ? 700 : 400}>
+      {s.name}  {fmt(v)}
+    </text>
+  ))}
+</svg>
