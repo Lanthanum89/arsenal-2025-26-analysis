@@ -8,7 +8,7 @@ This season they're top again, level with last year's pace, and the model gives 
 
 Built in Python with pandas, scikit-learn and matplotlib: Elo ratings, a match model built from 24 engineered features (it kept three), and 20,000 simulated seasons. The live forecast updates itself twice a week.
 
-Full 18-page report and all the code: link in bio.
+The live tracker, the full 18-page report and all the code are on the website: link in bio.
 
 #Arsenal #COYG #PremierLeague #DataScience #Python #DataViz #SportsAnalytics #WomenInTech
 

@@ -147,6 +147,6 @@ for i, (k, v) in enumerate(steps):
     fig.add_artist(plt.Line2D([0.074, 0.926], [y + 0.012, y + 0.012], color=afc.HAIR, lw=1.3))
     fig.text(0.074, y, k, fontsize=30, family=afc.TITLE_FONT, color=afc.RED, va="top")
     fig.text(0.33, y - 0.004, v, fontsize=18, color=afc.INK, va="top", linespacing=1.35)
-fig.text(0.074, 0.11, "Python, pandas, scikit-learn, matplotlib. Full report and code: link in bio.", fontsize=16, color=afc.MUTED)
+fig.text(0.074, 0.11, "Python, scikit-learn, matplotlib, Astro. Live tracker, report and code: link in bio.", fontsize=16, color=afc.MUTED)
 save(fig, "05_how.png")
 print("wrote", sorted(p.name for p in OUT.glob("*.png")))
