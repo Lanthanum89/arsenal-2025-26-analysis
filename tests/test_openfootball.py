@@ -115,6 +115,25 @@ def test_cl_parse():
     assert rows[2]["date"] == date(2026, 5, 30) and rows[2]["pens_h"] == 4
 
 
+def test_fixture_list_parse():
+    text = """\
+▪ Matchday 1
+  Fri Aug 21 2026
+    20:00  Arsenal FC              v Coventry City FC         3-0 (2-0)
+  Sat Aug 22
+           Brighton & Hove Albion FC v Aston Villa FC           4-0 (4-0)
+▪ Matchday 38
+  Sun May 30
+    16:00  Ipswich Town FC         v Everton FC
+           Arsenal FC              v Brighton & Hove Albion FC
+"""
+    rows = of.parse_fixtures(text, 2026)
+    assert [(r["home"], r["away"], r["hg"]) for r in rows] == [
+        ("Arsenal FC", "Coventry City FC", 3), ("Brighton & Hove Albion FC", "Aston Villa FC", 4),
+        ("Ipswich Town FC", "Everton FC", None), ("Arsenal FC", "Brighton & Hove Albion FC", None)]
+    assert rows[2]["date"] == date(2027, 5, 30) and rows[2]["matchday"] == "Matchday 38"
+
+
 # Whole-file checks against the committed snapshots ------------------------------------------------
 
 RAW = ROOT / "data" / "raw" / "openfootball"

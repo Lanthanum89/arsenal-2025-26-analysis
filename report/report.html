@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Built from the back: Arsenal 2025/26 season report</title>
+<style>
+  @font-face { font-family: "AFC Display"; src: local("Franklin Gothic Demi Cond"), url("file:///C:/Windows/Fonts/FRADMCN.TTF"); }
+  @font-face { font-family: "AFC Sans"; src: local("Franklin Gothic Book"), url("file:///C:/Windows/Fonts/FRABK.TTF"); }
+  @font-face { font-family: "AFC Sans Bold"; src: local("Franklin Gothic Demi"), url("file:///C:/Windows/Fonts/FRADM.TTF"); }
+  @page { size: A4; margin: 20mm 19mm 22mm 19mm;
+    @bottom-left { content: "Built from the back: Arsenal 2025/26"; font: 8pt "AFC Sans", sans-serif; color: #5C6370; }
+    @bottom-right { content: counter(page); font: 8pt "AFC Sans Bold", sans-serif; color: #DB0007; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  :root { --red: #DB0007; --ink: #1B1F27; --muted: #5C6370; --hair: #E6E2D9; --paper: #FBF9F4; --navy: #1F3A60; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font: 10.2pt/1.55 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+  h1, h2, h3, .kicker, .standfirst, figcaption, .stat b, table, .byline, .note, .toc { font-family: "AFC Sans", "Segoe UI", sans-serif; }
+  h1, h2, h3 { font-family: "AFC Display", sans-serif; font-weight: normal; line-height: 1.08; }
+  .kicker { color: var(--red); font-family: "AFC Sans Bold", sans-serif; font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Cover */
+  .cover { height: 297mm; padding: 26mm 22mm 18mm; background: var(--paper); display: flex; flex-direction: column; page-break-after: always; }
+  .cover .kicker { font-size: 10pt; }
+  .cover h1 { font-size: 72pt; margin: 6mm 0 5mm; letter-spacing: -.01em; }
+  .cover h1 span { color: var(--red); }
+  .cover .standfirst { font-size: 14pt; line-height: 1.4; color: var(--muted); max-width: 150mm; margin: 0; }
+  .cover img { width: 100%; margin-top: auto; }
+  .cover .byline { display: flex; justify-content: space-between; border-top: 1.2pt solid var(--ink); padding-top: 3mm; margin-top: 8mm; font-size: 9pt; color: var(--muted); }
+  .cover .byline b { color: var(--ink); font-family: "AFC Sans Bold", sans-serif; font-weight: normal; }
+
+  /* Body */
+  section { page-break-before: always; }
+  section.flow { page-break-before: auto; }
+  h2 { font-size: 26pt; margin: 2mm 0 4mm; }
+  h3 { font-size: 15pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+  .lede { font-size: 10.8pt; line-height: 1.48; }
+  .lede::first-letter { font-family: "AFC Display", sans-serif; color: var(--red); float: left; font-size: 40pt; line-height: .8; padding: 1.5mm 2mm 0 0; }
+  figure { margin: 4mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; max-height: 118mm; object-fit: contain; object-position: left top; display: block; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; line-height: 1.4; }
+  figcaption b { color: var(--ink); font-family: "AFC Sans Bold", sans-serif; font-weight: normal; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .rule { border-top: 1.2pt solid var(--ink); margin: 5mm 0 3mm; }
+
+  /* Key findings */
+  .findings { list-style: none; padding: 0; margin: 4mm 0 0; counter-reset: f; }
+  .findings li { counter-increment: f; display: grid; grid-template-columns: 10mm 1fr; padding: 1.8mm 0; font-size: 9.4pt; line-height: 1.42; border-top: 0.6pt solid var(--hair); break-inside: avoid; }
+  .findings li::before { content: counter(f, decimal-leading-zero); font: 14pt "AFC Display", sans-serif; color: var(--red); line-height: 1.1; }
+  .findings b { font-family: "AFC Sans Bold", sans-serif; font-weight: normal; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 3.5mm 0 2mm; }
+  .stat { border-top: 1.4pt solid var(--ink); padding-top: 2mm; }
+  .stat b { display: block; font: 30pt/1 "AFC Display", sans-serif; color: var(--ink); font-weight: normal; }
+  .stat:first-child { border-color: var(--red); } .stat:first-child b { color: var(--red); }
+  .stat span { font-family: "AFC Sans", sans-serif; font-size: 8.5pt; color: var(--muted); line-height: 1.3; display: block; margin-top: 1mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3mm 0 5mm; break-inside: avoid; }
+  th { text-align: right; font-family: "AFC Sans Bold", sans-serif; font-weight: normal; border-bottom: 1.2pt solid var(--ink); padding: 1.5mm 2mm; }
+  td { text-align: right; padding: 1.4mm 2mm; border-bottom: 0.5pt solid var(--hair); }
+  th:first-child, td:first-child { text-align: left; }
+  tr.us td { color: var(--red); font-family: "AFC Sans Bold", sans-serif; }
+
+  .aside { background: var(--paper); padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; font-size: 9.3pt; line-height: 1.5; }
+  .aside h3 { margin-top: 0; font-size: 12.5pt; }
+  .note { font-size: 8.5pt; color: var(--muted); }
+  .toc { columns: 2; column-gap: 10mm; font-size: 9.5pt; margin: 4mm 0; }
+  .toc div { display: flex; justify-content: space-between; border-bottom: 0.5pt solid var(--hair); padding: 1.2mm 0; break-inside: avoid; }
+  code { font: 8.5pt Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Season report &nbsp;|&nbsp; Premier League 2025/26</div>
+  <h1>Built from<br>the <span>back</span></h1>
+  <p class="standfirst">How Arsenal won the 2025/26 Premier League, how much of it was luck, what changed from three years of finishing second, and what a match model says about 2026/27.</p>
+  <img src="../figures/00_season_in_numbers.png" alt="Arsenal 2025/26 in numbers: 85 points, 27 goals conceded, 19 clean sheets, 11 league games unbeaten in a row, 2 points dropped from half-time leads, 14 league goals for Viktor Gyokeres, a 48% title chance from the odds, 15 Champions League games none lost in normal or extra time, and a strip of all 38 league results.">
+  <div class="byline"><span><b>Laura Norwood</b> &nbsp;|&nbsp; codermumUK</span><span>December 2026 &nbsp;|&nbsp; data to 29 November 2026</span></div>
+</div>
+
+<section class="flow" style="page-break-before: auto">
+  <div class="kicker">The short version</div>
+  <h2>Eleven findings</h2>
+  <p class="lede">Arsenal won the 2025/26 title with 85 points, seven clear of Manchester City, after three straight seasons as runners-up. The data says the title was built on a defence that allowed fewer shots than anyone else, and on almost never slipping against the clubs outside the top six. It also says Arsenal were a little lucky, and that a fair share of the credit belongs to how consistently they turned good positions into wins.</p>
+
+  <div class="stats">
+    <div class="stat"><b>85</b><span>points, champions by 7</span></div>
+    <div class="stat"><b>27</b><span>goals conceded, the fewest, from 2.4 shots on target faced a game</span></div>
+    <div class="stat"><b>74/84</b><span>points taken from the 14 clubs outside the top six</span></div>
+    <div class="stat"><b>48%</b><span>title chance the match odds implied across the season</span></div>
+  </div>
+
+  <ol class="findings">
+    <li><div><b>Out in front for most of the race.</b> Arsenal had the most points after 31 of 38 rounds, but the title was not mathematically safe until game 37.</div></li>
+    <li><div><b>The defence won it.</b> 27 conceded and 19 clean sheets, both league bests, driven by shot suppression rather than goalkeeping: opponents averaged 8.2 shots and 2.4 on target.</div></li>
+    <li><div><b>Points came from the rest, not the rivals.</b> All five defeats were against the top six (1.10 points a game). Against everyone else: 28 games unbeaten. A permutation test says this gap is not chance (p &lt; 0.001).</div></li>
+    <li><div><b>Leads were kept.</b> 17 wins from 18 half-time leads, 2 points dropped against a league average of 7.5. In 2024/25 Arsenal dropped 17.</div></li>
+    <li><div><b>Better than the odds, but not implausibly so.</b> 85 points against 78.8 implied by match odds. In 20,000 seasons simulated from the odds, 85 or more came up 22% of the time.</div></li>
+    <li><div><b>Some luck.</b> A PDO of 108, second in the league, and 5.1 points above what goal difference usually earns. Expect some of that to fall away.</div></li>
+    <li><div><b>Not the best Arsenal points total of recent years.</b> 2023/24's 89 finished second. The difference was a weaker league top and fewer slips.</div></li>
+    <li><div><b>Strongest club on Elo.</b> Arsenal ended the season rated 1711, the highest in the league, up 55 over the year.</div></li>
+    <li><div><b>Gyokeres led the scoring</b> with 14, twice anyone else, from 18 different scorers.</div></li>
+    <li><div><b>A model gets 70% of the way to the bookmakers.</b> Three engineered features chosen from 24 beat Elo alone on an untouched test season, but the market stays ahead.</div></li>
+    <li><div><b>2026/27 so far:</b> top on 29 points after 12, level with last season's pace, 81% to retain the title in simulation. Underneath, though, they're taking fewer shots and conceding more than last season. The 29 points sit 6.2 above what their xG suggests.</div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="kicker">Method</div>
+  <h2>Data and approach</h2>
+  <p>Every number in this report comes from two free sources, and every chart is produced by code in a public notebook so it can be checked and rerun.</p>
+  <table>
+    <tr><th>Source</th><th>Used for</th></tr>
+    <tr><td>football-data.co.uk, 2021/22 to 2026/27</td><td style="text-align:left">All 380 matches a season: results, half-time scores, shots, shots on target, corners, cards and bookmaker odds. xG from 2026/27.</td></tr>
+    <tr><td>openfootball (public domain)</td><td style="text-align:left">Scorers and minutes, line-ups and substitutions, Champions League fixtures, the 2026/27 fixture list.</td></tr>
+  </table>
+  <p><b style="font-family:'AFC Sans Bold',sans-serif;font-weight:normal">Checks before analysis.</b> Each season file must contain exactly 380 matches, 20 clubs, 19 home and 19 away games each and no duplicate fixtures; the code stops if not. The two sources are cross-checked on every Arsenal result in 2025/26 and on every 2026/27 result so far, and agree on all of them. Scorer totals are checked against the scoreline for all 380 matches.</p>
+  <p><b style="font-family:'AFC Sans Bold',sans-serif;font-weight:normal">Methods used.</b> Reshaping to team-match level; bookmaker odds converted to margin-free probabilities; Monte Carlo season simulation; PDO and goal-difference regression as luck checks; correlation of first-half and second-half performance across 100 club-seasons; permutation tests for small-sample splits; Elo ratings across five seasons; and a multinomial logistic regression on engineered pre-match features, selected on a validation season and scored once on a held-out test season. The parsing, Elo, feature and simulation code has 22 unit tests.</p>
+  <div class="aside">
+    <h3>Elo in one paragraph</h3>
+    Elo is a rating system first built for chess. Every club carries a number, starting at 1,500. After each match the winner takes points from the loser, more when the result is a surprise and more for bigger wins, and the home side gets a 60-point head start when the expected result is worked out. Ratings carry from season to season, pulled 20% back towards the average, and promoted clubs start where the relegated ones finished. It is a running, self-correcting measure of strength, and it turns out to be the single most useful predictor of results in this data.
+  </div>
+  <div class="toc">
+    <div><span>The title race</span><span>4</span></div><div><span>The defence</span><span>5</span></div>
+    <div><span>Where the points came from</span><span>6</span></div><div><span>Managing games</span><span>7</span></div>
+    <div><span>Luck or skill?</span><span>8</span></div><div><span>From runners-up to champions</span><span>11</span></div>
+    <div><span>Elo across five seasons</span><span>12</span></div><div><span>The squad</span><span>13</span></div>
+    <div><span>Europe and the workload</span><span>14</span></div><div><span>A match model</span><span>15</span></div>
+    <div><span>2026/27 so far</span><span>16</span></div><div><span>Limitations and appendix</span><span>18</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">The title race</div>
+  <h2>In front early, safe late</h2>
+  <p>Arsenal were behind the pace for four of the first six rounds, then led on a like-for-like basis (the same number of games played) for 31 of the 38. The lead never grew beyond seven points, and two defeats in April, at home to Bournemouth and away at Manchester City, briefly cut it to nothing. Five straight wins to finish, four without conceding, closed it out. Mathematically the title was not secure until game 37.</p>
+  <figure><img src="../figures/02_title_race.png" alt="Cumulative points by game for all 20 clubs, with Arsenal ahead for most of the season, and a bar chart of Arsenal's lead over the best of the rest."><figcaption><b>Figure 1.</b> Cumulative points and the lead over the best of the rest, by games played.</figcaption></figure>
+  <figure><img src="../figures/02b_position_by_round.png" alt="League position by round for the final top six."><figcaption><b>Figure 2.</b> League position by round. Ties on points separated by goal difference, then goals scored.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">The defence</div>
+  <h2>Fewest goals, fewest shots, fewest chances</h2>
+  <p>Arsenal conceded 27 league goals, 0.71 a game against a league average of 1.38, and kept 19 clean sheets. The reason was volume rather than heroics in goal: opponents managed 8.2 shots and 2.4 shots on target a game, both the lowest in the league, while the approximate save rate ranked only fourth. The attack was very good without being the best (71 goals, second).</p>
+  <p>The percentile chart shows the shape of the team: first on almost every defensive measure, first on share of shots on target, top three on most attacking ones.</p>
+  <div class="two" style="grid-template-columns: 1.15fr 1fr">
+    <figure><img style="max-height:84mm" src="../figures/05b_profile.png" alt="Polar chart of Arsenal's league rank on 15 measures, grouped into attack, defence and control."><figcaption><b>Figure 3.</b> Rank among 20 clubs on 15 measures, as a percentile.</figcaption></figure>
+    <div style="padding-top:8mm">
+      <p>Share of shots on target, the share of all on-target attempts in a club's games that were its own, tracks points very closely (r = 0.90 across the league). Arsenal's 67% was the highest of any club.</p>
+      <p>They also sit almost exactly on the trend line for it, so the shot data shows no sign of an unusually lucky points haul. The finishing and saving data, a few pages on, is less kind.</p>
+    </div>
+  </div>
+  <figure><img style="max-height:80mm" src="../figures/05_attack_defence.png" alt="Scatter plots of goals for and against per game, and share of shots on target against points, for all clubs."><figcaption><b>Figure 4.</b> Left: goals for and against per game. Right: share of shots on target against points.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">Where the points came from</div>
+  <h2>Never slipping against the rest</h2>
+  <p>The split that matters is by opponent. All five defeats came against the other top-six clubs, and Arsenal took only 11 points from those ten games, fewer than Manchester City, Manchester United or Aston Villa took from theirs. Against the other 14 clubs they went 28 games unbeaten: 23 wins and 5 draws, 74 of a possible 84 points.</p>
+  <p>Small samples need care. A permutation test, which shuffles the labels 20,000 times to see how often a gap this size appears by chance, says this one is real (p &lt; 0.001). The home and away gap (2.47 against 2.00 points a game) is not: p = 0.27.</p>
+  <figure><img src="../figures/04_results_by_opponent.png" alt="Grid of every Arsenal result, home and away, with opponents ordered by final position."><figcaption><b>Figure 5.</b> Every result, opponents in final-table order. Scores from Arsenal's side.</figcaption></figure>
+  <table>
+    <tr><th>Claim tested</th><th>Gap</th><th>p-value</th><th>Verdict</th></tr>
+    <tr><td>Outside the top six vs top six, points per game</td><td>+1.54</td><td>&lt; 0.001</td><td>Unlikely to be chance</td></tr>
+    <tr><td>Home vs away, points per game</td><td>+0.47</td><td>0.270</td><td>Could easily be chance</td></tr>
+    <tr><td>Other league games vs within 4 days of Europe</td><td>+0.46</td><td>0.339</td><td>Could easily be chance</td></tr>
+    <tr><td>2024/25 vs 2025/26, goals conceded per game</td><td>+0.18</td><td>0.387</td><td>Could easily be chance</td></tr>
+    <tr><td>Second-half vs first-half goals per game</td><td>+0.29</td><td>0.201</td><td>Could easily be chance</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="kicker">Managing games</div>
+  <h2>Leads kept, games finished</h2>
+  <p>Arsenal led at half-time 18 times and won 17, dropping two points from winning positions against a league average of 7.5. They trailed at the break only four times all season. They were the stronger side after half-time too, scoring 41 second-half goals to 30 in first halves, and 16 after the 75th minute, though that was also when they conceded most (9 of 27).</p>
+  <figure><img src="../figures/06_game_states.png" alt="Bar chart of points per game by half-time position, Arsenal against the league average."><figcaption><b>Figure 6.</b> Points per game by half-time position.</figcaption></figure>
+  <figure><img src="../figures/03_form.png" alt="Five-game rolling points per game through the season, with every result marked."><figcaption><b>Figure 7.</b> Form through the season, with the 11-game unbeaten run shaded.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">Luck or skill?</div>
+  <h2>Mostly skill, with a following wind</h2>
+  <p>Four checks, each asking the question a different way.</p>
+  <h3>1. Finishing and saving: PDO</h3>
+  <p>PDO adds the share of a team's shots on target that go in to the share of opponents' shots on target it saves. Across a league it averages about 100, and clubs well above it usually drift back. Arsenal's was 108, second only to Manchester City: 38% of their shots on target went in, and 70% of those they faced were kept out. That is a combination that rarely lasts.</p>
+  <figure><img style="max-height:120mm" src="../figures/16_pdo.png" alt="Scatter of finishing against saving percentages for all clubs, with lines of equal PDO."><figcaption><b>Figure 8.</b> PDO: finishing against saving on shots on target.</figcaption></figure>
+</section>
+
+<section class="flow" style="page-break-before: always">
+  <h3>2. What predicts the future</h3>
+  <p>Across every club-season from 2021/22 to 2025/26, I took performance over games 1 to 19 and correlated it with points per game over games 20 to 38. Points themselves are the weakest predictor (r = 0.70). Share of shots on target is the strongest (r = 0.77), ahead even of the bookmakers' expectations. Underlying shot numbers carry more signal and less noise than results, which is why the defensive shot numbers above matter more than the clean sheets.</p>
+  <figure><img style="max-height:68mm" src="../figures/17_signal_noise.png" alt="Bar chart of correlations between first-half measures and second-half points per game."><figcaption><b>Figure 9.</b> First-half measures against second-half points per game, 100 club-seasons.</figcaption></figure>
+  <h3>3. Points against goal difference</h3>
+  <p>Each goal of goal difference is worth about 0.6 points over a season. Arsenal's +44 usually earns 79.9 points, so 85 is 5.1 above the line: a few more close games won than would normally be expected.</p>
+  <figure><img style="max-height:92mm" src="../figures/18_points_vs_gd.png" alt="Scatter of points against goal difference for 100 club-seasons, Arsenal's five seasons highlighted."><figcaption><b>Figure 10.</b> Points against goal difference, with Arsenal's seasons labelled by how far above or below the line they finished.</figcaption></figure>
+</section>
+
+<section>
+  <h3>4. Against the market</h3>
+  <p>Converting each match's closing odds into probabilities, with the bookmaker margin removed, gives the points the market expected week by week: 78.8. Arsenal beat that by 6.2. Replaying the season 20,000 times from those odds gives Arsenal the title 48% of the time (Manchester City 37%, Liverpool 10%) and 85 or more points 22% of the time. A good outcome, comfortably within the range the market thought possible.</p>
+  <figure><img src="../figures/08_simulation.png" alt="Histogram of Arsenal's simulated points and bar chart of title probabilities."><figcaption><b>Figure 11.</b> 20,000 seasons simulated from match odds.</figcaption></figure>
+  <div class="aside"><h3>Verdict</h3>The underlying numbers were the best in the league, so this was not a fluke title. But the finishing and goalkeeping were running hot, and close games broke Arsenal's way more often than usual. A repeat would need the same shot dominance, without counting on the same luck.</div>
+</section>
+
+<section>
+  <div class="kicker">From runners-up to champions</div>
+  <h2>Fewer points than 2023/24, but the right ones</h2>
+  <p>Arsenal finished second in 2022/23 (84 points), 2023/24 (89) and 2024/25 (74). The 85 that won the title is not their best total of the four seasons. What changed was the competition (City's 91 in 2023/24 became 78) and Arsenal's consistency: goals conceded fell to 27, points dropped from half-time leads fell from 17 to 2, and points per game outside the top six rose to 2.64, the best of the four. Against the top six, 2025/26 was actually their worst season of the four.</p>
+  <figure><img style="max-height:82mm" src="../figures/09_four_seasons.png" alt="Arsenal's cumulative points by game for four seasons."><figcaption><b>Figure 12.</b> Cumulative points by game, four seasons.</figcaption></figure>
+  <figure><img style="max-height:88mm" src="../figures/10_what_changed.png" alt="Small multiples of six measures across four seasons."><figcaption><b>Figure 13.</b> Six measures, four seasons.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">Elo across five seasons</div>
+  <h2>The highest-rated club</h2>
+  <p>Elo strips out the calendar and the table and asks only how strong each club looks from its results, weighted by opponent and margin. Arsenal climbed from about 1570 at the start of 2022/23 to 1711 at the end of 2025/26, the highest rating in the league and 24 ahead of Manchester City. City peaked in 2023/24. Liverpool fell 88 points over 2025/26.</p>
+  <figure><img src="../figures/19_elo.png" alt="Elo ratings for Arsenal, Manchester City and Liverpool from 2021/22 to 2025/26."><figcaption><b>Figure 14.</b> Elo after every league match. 2021/22 (shaded) only warms the ratings up.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">The squad</div>
+  <h2>One finisher, many contributors</h2>
+  <p>Viktor Gyokeres scored 14 league goals, three of them penalties, at 0.56 per 90 minutes. Bukayo Saka and Eberechi Eze followed on seven. Eighteen players scored, and the midfield added 13 between Martin Zubimendi (5), Declan Rice (4) and Mikel Merino (4). The spine barely changed: eight players started at least 25 league games, and David Raya played every minute of 37.</p>
+  <div class="two">
+    <figure><img src="../figures/11_scorers.png" alt="Bar chart of league goals by scorer, with penalties hatched."><figcaption><b>Figure 15.</b> Goals by scorer, penalties hatched.</figcaption></figure>
+    <figure><img src="../figures/12_minutes.png" alt="Bar chart of share of league minutes for the 18 most-used players."><figcaption><b>Figure 16.</b> Share of league minutes, with starts.</figcaption></figure>
+  </div>
+  <p class="note">Minutes are worked out from line-ups and substitutions and exclude stoppage time. The source does not record assists or set-piece routines, so the only set-piece detail available is penalties.</p>
+</section>
+
+<section>
+  <div class="kicker">Europe and the workload</div>
+  <h2>Fifty-three matches, one near miss</h2>
+  <p>Arsenal played 15 Champions League games alongside the league and lost none of them in normal or extra time, before losing the final to Paris Saint-Germain on penalties (1-1, 3-4). League results straight after European games were weaker, 1.89 points a game in the nine matches within four days against 2.34 in the rest, with more changes to the starting eleven. But nine games is a small sample, a permutation test gives p = 0.34, and domestic cup fixtures are missing from the data. This is a question to watch, not a finding.</p>
+  <figure><img src="../figures/14_season_timeline.png" alt="Timeline of every Premier League and Champions League match, coloured by result."><figcaption><b>Figure 17.</b> Every league and Champions League match.</figcaption></figure>
+  <figure><img src="../figures/15_rest_rotation.png" alt="Points per game by rest days, and changes to the starting eleven each league match."><figcaption><b>Figure 18.</b> Rest and rotation.</figcaption></figure>
+</section>
+
+<section>
+  <div class="kicker">Feature engineering</div>
+  <h2>A match model, tested honestly</h2>
+  <p>Can a model built only from information available before kick-off predict results as well as the bookmakers? I engineered 24 candidate features, each home minus away: Elo; points, goal difference, shot difference and share of shots on target over the last 5 and 10 games; the same four as exponentially weighted averages with half-lives of 5, 10 and 20 games; rest days; and promoted-club flags. Form windows restart after relegation, and a unit test checks that changing a later result can never change an earlier match's features.</p>
+  <p>Forward selection, trained on 2022/23 and 2023/24 and validated on 2024/25, kept three: Elo difference, a promoted-home-side flag and the 10-game weighted share of shots on target. Refitted on three seasons, the model was scored once on 2025/26.</p>
+  <table>
+    <tr><th>Scored on 2025/26</th><th>Log loss</th><th>Brier</th><th>Skill vs base rates</th></tr>
+    <tr><td>Base rates (no information)</td><td>1.087</td><td>0.658</td><td>0.0%</td></tr>
+    <tr><td>All 24 candidates</td><td>1.044</td><td>0.629</td><td>4.0%</td></tr>
+    <tr><td>Elo only</td><td>1.037</td><td>0.626</td><td>4.6%</td></tr>
+    <tr class="us"><td>Selected features</td><td>1.034</td><td>0.624</td><td>4.9%</td></tr>
+    <tr><td>Bookmakers</td><td>1.012</td><td>0.608</td><td>6.9%</td></tr>
+  </table>
+  <figure><img src="../figures/21_match_model.png" alt="Bar chart of skill over base rates and a calibration plot for the model and the bookmakers."><figcaption><b>Figure 19.</b> Skill against base rates, and calibration of home-win probabilities.</figcaption></figure>
+  <p>The model closes about 70% of the gap between guessing and the market, and is well calibrated. Using all 24 features does worse than using three, a small lesson in overfitting. The bookmakers stay ahead because their prices include team news and line-ups. For Arsenal, the model expected 78.1 points, close to the market's 78.8.</p>
+</section>
+
+<section>
+  <div class="kicker">2026/27 so far</div>
+  <h2>Same pace, thinner margins</h2>
+  <p>The same model drives a live tracker that reruns itself twice a week. After 12 games of 2026/27 (results to 29 November), Arsenal are top on 29 points, six clear of Manchester City and exactly level with the title-winning pace of 2025/26.</p>
+  <p>Underneath, it looks less comfortable. Compared with the first 12 games of last season, Arsenal are taking fewer shots (13.7 a game against 14.9), allowing far more (11.4 against 7.0) and facing more on target (2.8 against 1.9). Their share of shots on target, the best predictor of future points in this data, has fallen from 72% to 63%. xG, available this season, tells the same story: 29 points from performances worth 22.8 expected points, the biggest overperformance in the league.</p>
+  <figure><img src="../figures/live/02_then_and_now.png" alt="Dumbbell chart comparing seven per-game measures for the first 12 games of 2025/26 and 2026/27."><figcaption><b>Figure 20.</b> Per game, first 12 games of each season.</figcaption></figure>
+</section>
+
+<section>
+  <h3>The forecast</h3>
+  <p>Playing out the remaining 260 fixtures 20,000 times from the model's probabilities gives Arsenal the title in 81% of simulations, with a median of 82 points (74 to 90 in the middle 80%). Manchester City are next at 11%. The week-by-week rerun shows how the picture formed: Arsenal started as favourites, City overtook them from mid-September to late October, and Arsenal's run through November swung it back.</p>
+  <figure><img style="max-height:100mm" src="../figures/live/07_forecast.png" alt="Projected final points for all 20 clubs with ranges, and title probabilities."><figcaption><b>Figure 21.</b> Projected final points and title chances.</figcaption></figure>
+  <figure><img style="max-height:78mm" src="../figures/live/09_title_odds.png" alt="Line chart of title chances week by week for the leading clubs."><figcaption><b>Figure 22.</b> Title chances, rerun as they would have looked each Monday.</figcaption></figure>
+  <p class="note">The model leans on Elo, which rewards results, so it will be slower than the underlying numbers to notice a decline. If the shot data stays where it is, expect that 81% to soften.</p>
+</section>
+
+<section>
+  <div class="kicker">Limitations and next steps</div>
+  <h2>What this can't tell us</h2>
+  <ul>
+    <li><b>No xG before 2026/27.</b> There was no free, clearly licensed xG for earlier seasons, so shots and shots on target stand in for chance quality. They count volume, not quality.</li>
+    <li><b>No assists or set-piece detail</b> beyond penalties.</li>
+    <li><b>No domestic cups,</b> so rest days are overstated and the workload analysis is partial.</li>
+    <li><b>Small samples.</b> 38 games is not many. The permutation tests show which splits are probably real; most are not.</li>
+    <li><b>Odds move with form,</b> so "against the market" means against week-to-week expectation, not a pre-season forecast. Simulations treat matches as independent and break ties at random.</li>
+  </ul>
+  <p><b style="font-family:'AFC Sans Bold',sans-serif;font-weight:normal">Next:</b> add xG to the match model once enough seasons have it; add cup fixtures; and test whether a shot-based rating can beat Elo as the season's underlying numbers diverge from its results.</p>
+
+  <div class="rule"></div>
+  <div class="kicker">Appendix</div>
+  <h3>Methods in brief</h3>
+  <p class="note"><b>Market probabilities:</b> decimal odds converted with 1/odds and rescaled so home, draw and away sum to one, removing the margin (5.7% on average). Closing market averages where available.<br>
+  <b>Simulation:</b> each remaining match drawn from its home, draw and away probabilities; 20,000 seasons; ties on points broken at random.<br>
+  <b>PDO:</b> (goals / shots on target) + (1 &minus; goals conceded / shots on target faced), times 100.<br>
+  <b>Elo:</b> K = 20, home advantage 60, margin multiplier 1, 1.5, then (11 + n) / 8 for wins by n &ge; 3; 20% regression to the mean between seasons; promoted clubs start at the average of the relegated clubs.<br>
+  <b>Match model:</b> multinomial logistic regression with mean imputation, standardisation and L2 regularisation (C = 0.05); forward selection on 2024/25 validation log loss; scored once on 2025/26.<br>
+  <b>Reproducibility:</b> all code, data snapshots and tests are in the repository <code>github.com/Lanthanum89/arsenal-2025-26-analysis</code>. The notebooks run end to end with one command each.</p>
+</section>
+
+</body>
+</html>

@@ -33,7 +33,7 @@ def _font(candidates):
     return next((c for c in candidates if c in have), "DejaVu Sans")
 
 
-TITLE_FONT = _font(["Franklin Gothic Demi Cond", "Franklin Gothic Demi", "Bahnschrift", "Segoe UI Semibold"])
+TITLE_FONT = _font(["Franklin Gothic Demi Cond", "Franklin Gothic Demi", "Franklin Gothic Medium", "Bahnschrift", "Segoe UI Semibold"])
 BODY_FONT = _font(["Franklin Gothic Book", "Bahnschrift", "Segoe UI"])
 
 
@@ -73,29 +73,47 @@ def apply():
     })
 
 
-def figure(title, subtitle=None, *, size=(11, 5.5), **subplot_kw):
-    """A figure with a left-aligned headline and subtitle above the plot area.
-
-    The title should state the finding ("Arsenal led for 31 of 38 rounds"), the subtitle what is plotted.
-    Returns (fig, ax) or (fig, axes) like plt.subplots.
+def figure(title, subtitle=None, *, kicker=None, size=(11, 5.5), **subplot_kw):
+    """A figure with an editorial header above the plot area: a short red kicker (the section, in capitals),
+    a headline that states the finding ("Out in front after 31 of 38 rounds") and a subtitle saying what
+    is plotted. Returns (fig, ax) or (fig, axes) like plt.subplots.
     """
+    from matplotlib.transforms import offset_copy
     fig, ax = plt.subplots(figsize=size, **subplot_kw)
-    fig.text(0.0, 1.0, title, ha="left", va="bottom", fontsize=19, family=TITLE_FONT, color=INK,
+    fig.text(0.0, 1.0, title, ha="left", va="bottom", fontsize=21, family=TITLE_FONT, color=INK,
              transform=fig.transFigure)
+    if kicker:
+        fig.text(0.0, 1.0, kicker.upper(), ha="left", va="bottom", fontsize=10, family=TITLE_FONT, color=RED,
+                 transform=offset_copy(fig.transFigure, fig=fig, y=30, units="points"))
     if subtitle:
         fig.text(0.0, 0.985, subtitle, ha="left", va="top", fontsize=11, color=MUTED, transform=fig.transFigure)
     return fig, ax
 
 
-def finish(fig, name=None, *, source=SOURCE_FD, note=None):
-    """Add the source line, tighten the layout, save to figures/<name>.png and show it."""
+def callout(ax, text, xy, xytext, rad=-0.25, **kw):
+    """Annotate one moment that matters, with a curved leader line. Coordinates are data coordinates."""
+    ax.annotate(text, xy, xytext=xytext, fontsize=9.5, color=INK, ha=kw.pop("ha", "left"), va=kw.pop("va", "center"),
+                arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9, shrinkA=3, shrinkB=4, mutation_scale=9,
+                                connectionstyle=f"arc3,rad={rad}"), **kw)
+
+
+def end_dot(ax, x, y, color=RED, size=60):
+    """A marker at the end of the highlighted line, ringed in the paper colour."""
+    ax.scatter([x], [y], s=size, color=color, zorder=6, edgecolor=PAPER, linewidth=2, clip_on=False)
+
+
+def finish(fig, name=None, *, source=SOURCE_FD, note=None, brand="Arsenal 2025/26 in data"):
+    """Add the source line and a hairline above it, tighten the layout, save to figures/<name>.png and show it."""
+    from matplotlib.lines import Line2D
     footer = source + (f"   |   {note}" if note else "")
-    fig.tight_layout(rect=(0, 0.04, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.93))
+    fig.add_artist(Line2D([0, 1], [0.035, 0.035], transform=fig.transFigure, color=HAIR, lw=0.9))
     fig.text(0.0, 0.0, footer, ha="left", va="bottom", fontsize=8.5, color=MUTED, transform=fig.transFigure)
-    fig.text(1.0, 0.0, "Arsenal 2025/26 in data", ha="right", va="bottom", fontsize=8.5, color=RED,
+    fig.text(1.0, 0.0, brand, ha="right", va="bottom", fontsize=8.5, color=RED,
              family=TITLE_FONT, transform=fig.transFigure)
     if name:
         FIGURES.mkdir(exist_ok=True)
+        (FIGURES / f"{name}.png").parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(FIGURES / f"{name}.png", bbox_inches="tight", pad_inches=0.25)
     plt.show()
 

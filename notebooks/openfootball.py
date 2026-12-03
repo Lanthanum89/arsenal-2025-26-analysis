@@ -248,6 +248,26 @@ def parse_cl(text, start_year):
     return out
 
 
+FIXTURE_LINE = re.compile(r"^\s+(?:\d{1,2}:\d{2}\s+)?(\S.*?)\s+v\s+(\S.*?)(?:\s{2,}(\d+)-(\d+)(?:\s*\((\d+)-(\d+)\))?)?\s*$")
+
+
+def parse_fixtures(text, start_year):
+    """A fixture-list file (one line per match, score only once played) -> list of dicts with
+    date, matchday, home, away, hg, ag (None until played)."""
+    out, rnd, when = [], None, None
+    for line in text.splitlines():
+        if line.startswith("▪"):
+            rnd = line.lstrip("▪ ").strip()
+        elif (m := CL_DATE_LINE.match(line)):
+            when = season_date(MONTHS[m.group(1)], int(m.group(2)), start_year)
+        elif " v " in line and (m := FIXTURE_LINE.match(line)):
+            if when is None:
+                raise ValueError(f"fixture before any date: {line!r}")
+            out.append({"date": when, "matchday": rnd, "home": m.group(1).strip(), "away": m.group(2).strip(),
+                        "hg": int(m.group(3)) if m.group(3) else None, "ag": int(m.group(4)) if m.group(4) else None})
+    return out
+
+
 def team_result(gf, ga, pens_f=None, pens_a=None):
     """W, D or L for a team. A tie decided on penalties counts as the shoot-out result."""
     if gf != ga:

@@ -1,0 +1,26 @@
+Arsenal won the league in 2025/26, and I wanted to know how. So I pulled every Premier League match from the last five seasons and went looking.
+
+The short version: it was built from the back. 27 goals conceded, the fewest in the league, because opponents barely got a shot away (2.4 on target a game). All five defeats came against the top six. Against everyone else, 28 games unbeaten.
+
+Was it luck? A bit. Their finishing and goalkeeping were running hot (a PDO of 108, second in the league), and they picked up five more points than their goal difference usually earns. But the underlying numbers were the best in the league, so not a fluke.
+
+This season they're top again, level with last year's pace, and the model gives them an 81% chance of retaining it. Underneath, though, they're allowing more shots and sitting well above their xG, so I'm not counting any chickens yet.
+
+Built in Python with pandas, scikit-learn and matplotlib: Elo ratings, a match model built from 24 engineered features (it kept three), and 20,000 simulated seasons. The live forecast updates itself twice a week.
+
+Full 18-page report and all the code: link in bio.
+
+#Arsenal #COYG #PremierLeague #DataScience #Python #DataViz #SportsAnalytics #WomenInTech
+
+
+ALT TEXT (Instagram: Advanced settings > Accessibility > Write alt text, one per slide)
+
+1. Cover. "Built from the back." Arsenal conceded 27 league goals in 2025/26, the fewest in the Premier League, from 2.4 shots on target against a game. A small bar chart shows goals conceded over four seasons: 43, 29, 34, then 27.
+
+2. Line chart of cumulative points for every club in 2025/26. Arsenal, in red, finish top on 85, ahead of Manchester City on 78. Arsenal were top after 31 of 38 rounds.
+
+3. "Was it luck? Mostly skill, with a following wind." Arsenal ranked first for share of shots on target. Their PDO was 108, second in the league. They finished 5.1 points above what their goal difference usually earns. 22% of 20,000 simulated seasons reached 85 points.
+
+4. "2026/27: same pace, thinner margins." Arsenal are top on 29 points after 12 games. Bar chart of title chances from 20,000 simulated seasons: Arsenal 81%, Manchester City 11%, Liverpool 3%, Brighton 2%, Bournemouth 2%.
+
+5. "How I built it." Data from two free sources, cross-checked. Automated checks and 22 unit tests. Elo ratings for every club. A match model from 24 engineered features. A forecast refreshed twice a week by a scheduled GitHub Action.
