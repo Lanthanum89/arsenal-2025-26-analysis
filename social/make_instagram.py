@@ -21,7 +21,7 @@ OUT = ROOT / "social" / "instagram"
 OUT.mkdir(parents=True, exist_ok=True)
 W, H, DPI = 10.8, 13.5, 100          # 1080 x 1350 px
 TEAM = ad.TEAM
-HANDLE = "codermumUK"
+FOOTER = "Built from the back"
 
 
 def canvas(slide, of):
@@ -30,7 +30,7 @@ def canvas(slide, of):
     fig.text(0.074, 0.935, "ARSENAL 2025/26  |  SEASON IN DATA", fontsize=15, family=afc.TITLE_FONT, color=afc.RED, va="top")
     fig.text(0.926, 0.935, f"{slide}/{of}", fontsize=15, family=afc.TITLE_FONT, color=afc.INK, va="top", ha="right")
     fig.add_artist(plt.Line2D([0.074, 0.926], [0.06, 0.06], color=afc.HAIR, lw=1.4))
-    fig.text(0.074, 0.035, HANDLE, fontsize=15, family=afc.TITLE_FONT, color=afc.INK, va="center")
+    fig.text(0.074, 0.035, FOOTER, fontsize=15, family=afc.TITLE_FONT, color=afc.INK, va="center")
     fig.text(0.926, 0.035, "Data: football-data.co.uk, openfootball", fontsize=12, color=afc.MUTED, va="center", ha="right")
     return fig
 

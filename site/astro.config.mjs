@@ -32,6 +32,9 @@ export default defineConfig({
       },
       generateSW: {
         navigateFallback: base,
+        // Opening the PDF or a full-size chart is a page navigation too. Without this the service worker
+        // answers it with the cached home page, so those links appeared to do nothing.
+        navigateFallbackDenylist: [/\.pdf$/, /\/figures\//],
         globPatterns: ["**/*.{html,css,js,svg,png,woff2}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // The PDF is large, so it is cached the first time someone opens it rather than up front

@@ -119,3 +119,7 @@ The live notebook downloads fresh data each run; set `LIVE_REFRESH=0` to work fr
 - Minutes played are worked out from line-ups and exclude stoppage time.
 - Market odds move with form, so "against expectation" means week-to-week expectation, not a pre-season forecast.
 - Simulations treat matches as independent and break ties on points at random. The live forecast freezes each club's Elo and form at today's values.
+
+## Licence
+
+The code, notebooks, report and charts are under the [MIT licence](LICENSE). The data files in `data/raw/` are not: they belong to their sources. football-data.co.uk provides its files free for private, non-commercial use and says they are not for commercial products or AI training. openfootball's files are public domain (CC0). This is an unofficial, non-commercial project, not affiliated with Arsenal FC or the Premier League.
