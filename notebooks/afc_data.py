@@ -12,7 +12,8 @@ TEAM = "Arsenal"
 
 
 def fetch(path, url, refresh=False):
-    """Download url to path. The repo ships snapshots, so this only downloads when the file is missing,
+    """Download url to path. football-data.co.uk files are not kept in the repo, so they are downloaded on
+    first run; openfootball snapshots are kept. Downloads only when the file is missing,
     or always when refresh=True (the live season)."""
     path = Path(path)
     if refresh or not path.exists():

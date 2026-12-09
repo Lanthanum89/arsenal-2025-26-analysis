@@ -1,5 +1,6 @@
 # Refreshes the 2026/27 live tracker: downloads the latest results and fixtures, reruns the notebook
-# and commits the updated notebook, charts and data snapshots. Runs on Windows so the charts render in
+# and commits the updated notebook, charts, site data and fixture list. football-data.co.uk files are
+# downloaded each run but never committed (their terms are private use). Runs on Windows so the charts render in
 # the same fonts as locally (Franklin Gothic). Can also be started by hand from the Actions tab.
 name: Live tracker update
 
@@ -46,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/live_2026_27.ipynb figures/live site/src/data/live.json data/raw/E0_2627.csv data/raw/openfootball/en1_2627.txt
+          git add notebooks/live_2026_27.ipynb figures/live site/src/data/live.json data/raw/openfootball/en1_2627.txt
           if git diff --cached --quiet; then
             echo "No new results."
           else

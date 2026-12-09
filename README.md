@@ -71,13 +71,13 @@ How Arsenal won the 2025/26 Premier League, how much of it was luck, what change
 
 | File | Source | Contents |
 |---|---|---|
-| `data/raw/E0_2122.csv` to `E0_2526.csv` | [football-data.co.uk](https://www.football-data.co.uk/englandm.php), `mmz4281/<season>/E0.csv`, downloaded 2 and 3 Dec 2026 | Every Premier League match 2021/22 to 2025/26: result, half-time score, shots, shots on target, corners, fouls, cards, referee, bookmaker odds. 2021/22 only warms up the Elo ratings |
-| `data/raw/E0_2627.csv` | football-data.co.uk, refreshed by the live tracker | 2026/27 so far, including xG |
+| `data/raw/E0_2122.csv` to `E0_2526.csv` (not in the repo) | [football-data.co.uk](https://www.football-data.co.uk/englandm.php), `mmz4281/<season>/E0.csv`, downloaded on first run | Every Premier League match 2021/22 to 2025/26: result, half-time score, shots, shots on target, corners, fouls, cards, referee, bookmaker odds. 2021/22 only warms up the Elo ratings |
+| `data/raw/E0_2627.csv` (not in the repo) | football-data.co.uk, downloaded fresh by the live tracker each run | 2026/27 so far, including xG |
 | `data/raw/openfootball/en1_2526_full.txt` | [openfootball/england](https://github.com/openfootball/england), public domain (CC0) | Every 2025/26 league match with scorers, minutes, line-ups, substitutions and cards |
 | `data/raw/openfootball/cl_2526.txt` | [openfootball/champions-league](https://github.com/openfootball/champions-league), CC0 | Every 2025/26 Champions League match |
 | `data/raw/openfootball/en1_2627.txt` | openfootball/england, CC0, refreshed by the live tracker | The 2026/27 fixture list |
 
-Column definitions for the football-data.co.uk files are in its [notes](https://www.football-data.co.uk/notes.txt). All files are kept unmodified.
+Column definitions for the football-data.co.uk files are in its [notes](https://www.football-data.co.uk/notes.txt). football-data.co.uk provides its files for private use, so they are not stored in this repo: the notebooks download any that are missing into `data/raw/` (gitignored). The openfootball files are public domain and are kept in the repo as snapshots. All files are used unmodified.
 
 ## Layout
 
@@ -109,7 +109,7 @@ powershell -File report\build_pdf.ps1
 
 The website builds from `site/` (`npm ci`, then `npm run dev` or `npm run build`); it copies `figures/` and the PDF in before each build. `.github/workflows/deploy-site.yml` deploys it to GitHub Pages on every push to main and after each live refresh, once the repo's Pages source is set to "GitHub Actions".
 
-The live notebook downloads fresh data each run; set `LIVE_REFRESH=0` to work from the saved snapshots. The charts use Franklin Gothic, which ships with Windows and Office; elsewhere they fall back to DejaVu Sans.
+The live notebook downloads fresh data each run; set `LIVE_REFRESH=0` to work offline from the files already in `data/raw/`. The charts use Franklin Gothic, which ships with Windows and Office; elsewhere they fall back to DejaVu Sans.
 
 ## Limitations
 
@@ -122,4 +122,4 @@ The live notebook downloads fresh data each run; set `LIVE_REFRESH=0` to work fr
 
 ## Licence
 
-The code, notebooks, report and charts are under the [MIT licence](LICENSE). The data files in `data/raw/` are not: they belong to their sources. football-data.co.uk provides its files free for private, non-commercial use and says they are not for commercial products or AI training. openfootball's files are public domain (CC0). This is an unofficial, non-commercial project, not affiliated with Arsenal FC or the Premier League.
+The code, notebooks, report and charts are under the [MIT licence](LICENSE). The data is not: it belongs to its sources. football-data.co.uk provides its files free for private, non-commercial use and says they are not for commercial products or AI training, so they are downloaded rather than redistributed here. openfootball's files are public domain (CC0). This is an unofficial, non-commercial project, not affiliated with Arsenal FC or the Premier League.

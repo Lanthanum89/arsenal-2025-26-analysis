@@ -2,3 +2,6 @@
 __pycache__/
 .ipynb_checkpoints/
 .env*
+
+# football-data.co.uk files: free for private use, not for redistribution. The code downloads them when missing.
+data/raw/E0_*.csv
